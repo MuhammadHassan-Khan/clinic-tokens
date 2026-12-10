@@ -2,7 +2,7 @@
 
 - [x] Task 1 (R1, R1a): Create the booking form with name and phone fields. Generate unique token numbers starting from 1. The form refuses a phone that is not exactly 11 digits after spaces and dashes are removed. Check: T1 and T2 pass.
 
-- [ ] Task 2 (R2): Prevent the same phone number from having multiple waiting tokens. Allow rebooking after called or cancelled status. Check: T3 passes.
+- [x] Task 2 (R2): Prevent the same phone number from having multiple waiting tokens. Allow rebooking after called or cancelled status. Check: T3 passes.
 
 - [ ] Task 3 (R3): Implement the daily booking limit of 20. Count waiting and called tokens, but exclude cancelled tokens. Check: T4 passes.
 

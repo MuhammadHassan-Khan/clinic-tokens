@@ -17,6 +17,12 @@ function createClinic(options) {
     return max + 1;
   }
 
+  // Phones are compared without spaces and dashes, so "0312 3456789"
+  // and "0312-3456789" count as the same number.
+  function normalizePhone(value) {
+    return String(value).replace(/[\s-]/g, "");
+  }
+
   // R1: a booking needs a name and a phone number, tokens start at 1.
   // The 11-digit phone format is checked by the form in ui.js (R1a),
   // so logic.js only requires a non-empty phone.
@@ -26,6 +32,18 @@ function createClinic(options) {
     var phone = typeof data.phone === "string" ? data.phone.trim() : "";
     if (!name) return { ok: false, error: "Name is required." };
     if (!phone) return { ok: false, error: "Phone number is required." };
+
+    // R2: one phone number cannot have two waiting tokens. Once the old
+    // token is called or cancelled the patient may book again.
+    var wanted = normalizePhone(phone);
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].status === "waiting" && normalizePhone(tokens[i].phone) === wanted) {
+        return {
+          ok: false,
+          error: "This phone number already has waiting token " + tokens[i].token + "."
+        };
+      }
+    }
 
     var token = nextNumber();
     tokens.push({ token: token, name: name, phone: phone, status: "waiting" });
