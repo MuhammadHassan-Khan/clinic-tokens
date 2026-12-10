@@ -42,6 +42,15 @@ button {
 
 button:hover { background: #1d4ed8; }
 
+button.cancel {
+  background: #dc2626;
+  margin: 0 0 0 8px;
+  padding: 2px 10px;
+  font-size: 13px;
+}
+
+button.cancel:hover { background: #b91c1c; }
+
 .message { margin-top: 12px; padding: 8px 12px; border-radius: 5px; }
 .message.ok { background: #dff3e6; color: #14532d; }
 .message.err { background: #fbe0dc; color: #7f1d1d; }

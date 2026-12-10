@@ -60,9 +60,27 @@ function createClinic(options) {
     return { ok: true, token: token };
   }
 
+  // R4: only a waiting token can be cancelled, and a cancelled number
+  // is never handed out again (nextNumber always counts from the top).
+  function cancel(token) {
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].token === token) {
+        if (tokens[i].status !== "waiting") {
+          return {
+            ok: false,
+            error: "Token " + token + " is already " + tokens[i].status + " and cannot be cancelled."
+          };
+        }
+        tokens[i].status = "cancelled";
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: "Token " + token + " does not exist." };
+  }
+
   function getTokens() {
     return tokens.slice();
   }
 
-  return { book: book, getTokens: getTokens };
+  return { book: book, cancel: cancel, getTokens: getTokens };
 }

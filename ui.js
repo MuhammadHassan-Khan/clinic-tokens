@@ -26,10 +26,30 @@ function render() {
   emptyEl.hidden = list.length > 0;
   tableEl.hidden = list.length === 0;
   rowsEl.innerHTML = list.map(function (t) {
+    // R4: only a waiting token can be cancelled, so only waiting rows
+    // get a Cancel button.
+    var action = t.status === "waiting"
+      ? ' <button type="button" class="cancel" data-token="' + t.token + '">Cancel</button>'
+      : "";
     return "<tr><td>" + t.token + "</td><td>" + esc(t.name) + "</td><td>" + esc(t.phone) +
-      '</td><td><span class="status ' + t.status + '">' + t.status + "</span></td></tr>";
+      '</td><td><span class="status ' + t.status + '">' + t.status + "</span>" + action + "</td></tr>";
   }).join("");
 }
+
+// Cancel button on any waiting row (R4).
+tableEl.addEventListener("click", function (event) {
+  var button = event.target.closest("button[data-token]");
+  if (!button) return;
+
+  var token = Number(button.getAttribute("data-token"));
+  var result = clinic.cancel(token);
+  if (result.ok) {
+    showMessage("Token " + token + " cancelled.", true);
+  } else {
+    showMessage(result.error, false);
+  }
+  render();
+});
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
