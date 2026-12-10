@@ -1,8 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Clinic Tokens</title>
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
   <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <p>Book a token for a patient, then call patients in order.</p>
+
+  <section class="card">
+    <h2>Book a token</h2>
+    <form id="book-form">
+      <label for="name">Patient name</label>
+      <input type="text" id="name" name="name" autocomplete="off">
+
+      <label for="phone">Phone number</label>
+      <input type="text" id="phone" name="phone" placeholder="0312 3456789" autocomplete="off">
+
+      <button type="submit">Book token</button>
+    </form>
+    <p id="message" class="message" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>Tokens</h2>
+    <p id="empty">No tokens yet.</p>
+    <table id="token-table" hidden>
+      <thead>
+        <tr><th>Token</th><th>Name</th><th>Phone</th><th>Status</th></tr>
+      </thead>
+      <tbody id="token-rows"></tbody>
+    </table>
+  </section>
+
+  <p><a href="tests.html">Run the tests</a></p>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
