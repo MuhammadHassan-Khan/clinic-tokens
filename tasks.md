@@ -10,7 +10,7 @@
 
 - [x] Task 5 (R5): Implement the Call Next button. Select the lowest-numbered waiting token and mark it as called. Check: T7 passes.
 
-- [ ] Task 6 (R6): Add clear success and error messages. Ensure refused actions do not modify token data. Check: T8 passes.
+- [x] Task 6 (R6): Add clear success and error messages. Ensure refused actions do not modify token data. Check: T8 passes.
 
 - [ ] Task 7 (R7): Save token data using browser localStorage and load it when the page opens or refreshes. Check: Book a token, refresh the page, and verify the data remains.
 
