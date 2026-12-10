@@ -45,6 +45,16 @@ function createClinic(options) {
       }
     }
 
+    // R3: the daily limit counts waiting and called tokens. Cancelled
+    // tokens do not count, so their slot can be used again.
+    var used = 0;
+    for (var j = 0; j < tokens.length; j++) {
+      if (tokens[j].status !== "cancelled") used++;
+    }
+    if (used >= limit) {
+      return { ok: false, error: "Daily limit of " + limit + " patients reached." };
+    }
+
     var token = nextNumber();
     tokens.push({ token: token, name: name, phone: phone, status: "waiting" });
     return { ok: true, token: token };

@@ -4,7 +4,7 @@
 
 - [x] Task 2 (R2): Prevent the same phone number from having multiple waiting tokens. Allow rebooking after called or cancelled status. Check: T3 passes.
 
-- [ ] Task 3 (R3): Implement the daily booking limit of 20. Count waiting and called tokens, but exclude cancelled tokens. Check: T4 passes.
+- [x] Task 3 (R3): Implement the daily booking limit of 20. Count waiting and called tokens, but exclude cancelled tokens. Check: T4 passes.
 
 - [ ] Task 4 (R4): Add token cancellation. Only waiting tokens can be cancelled, and their numbers must never be reused. Check: T5 and T6 pass.
 
