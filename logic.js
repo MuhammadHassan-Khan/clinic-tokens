@@ -78,9 +78,24 @@ function createClinic(options) {
     return { ok: false, error: "Token " + token + " does not exist." };
   }
 
+  // R5: call next picks the lowest-numbered waiting token and marks it
+  // called. With nobody waiting nothing changes (R6).
+  function callNext() {
+    var lowest = null;
+    for (var i = 0; i < tokens.length; i++) {
+      if (tokens[i].status === "waiting" && (lowest === null || tokens[i].token < lowest.token)) {
+        lowest = tokens[i];
+      }
+    }
+    if (!lowest) return { ok: false, error: "No patients waiting." };
+
+    lowest.status = "called";
+    return { ok: true, token: lowest.token };
+  }
+
   function getTokens() {
     return tokens.slice();
   }
 
-  return { book: book, cancel: cancel, getTokens: getTokens };
+  return { book: book, cancel: cancel, callNext: callNext, getTokens: getTokens };
 }

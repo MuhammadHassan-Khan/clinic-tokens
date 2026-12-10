@@ -8,7 +8,7 @@
 
 - [x] Task 4 (R4): Add token cancellation. Only waiting tokens can be cancelled, and their numbers must never be reused. Check: T5 and T6 pass.
 
-- [ ] Task 5 (R5): Implement the Call Next button. Select the lowest-numbered waiting token and mark it as called. Check: T7 passes.
+- [x] Task 5 (R5): Implement the Call Next button. Select the lowest-numbered waiting token and mark it as called. Check: T7 passes.
 
 - [ ] Task 6 (R6): Add clear success and error messages. Ensure refused actions do not modify token data. Check: T8 passes.
 

@@ -76,4 +76,15 @@ form.addEventListener("submit", function (event) {
   render();
 });
 
+// Call next button (R5): the lowest waiting token becomes called.
+document.getElementById("call-next").addEventListener("click", function () {
+  var result = clinic.callNext();
+  if (result.ok) {
+    showMessage("Token " + result.token + " called. Please come in.", true);
+  } else {
+    showMessage(result.error, false);
+  }
+  render();
+});
+
 render();
