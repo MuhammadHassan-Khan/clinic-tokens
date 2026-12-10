@@ -12,7 +12,7 @@
 
 - [x] Task 6 (R6): Add clear success and error messages. Ensure refused actions do not modify token data. Check: T8 passes.
 
-- [ ] Task 7 (R7): Save token data using browser localStorage and load it when the page opens or refreshes. Check: Book a token, refresh the page, and verify the data remains.
+- [x] Task 7 (R7): Save token data using browser localStorage and load it when the page opens or refreshes. Check: Book a token, refresh the page, and verify the data remains.
 
 - [ ] Task 8 (R1-R7): Integrate all features and run the complete test suite. Check: All T1-T8 tests pass.
 

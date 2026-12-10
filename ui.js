@@ -1,6 +1,24 @@
-// ui.js: buttons, messages and rendering. localStorage is added in Task 7 (R7).
+// ui.js: buttons, messages, rendering and saved data (localStorage).
 
-var clinic = createClinic();
+var STORAGE_KEY = "clinic-tokens";
+
+// R7: load the saved tokens when the page opens. If the saved data is
+// missing or broken the page must still start, so fall back to [].
+function loadTokens() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+// R7: write the current list back after every successful action.
+function saveTokens() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(clinic.getTokens()));
+}
+
+var clinic = createClinic({ tokens: loadTokens() });
 
 var form = document.getElementById("book-form");
 var messageEl = document.getElementById("message");
@@ -44,6 +62,7 @@ tableEl.addEventListener("click", function (event) {
   var token = Number(button.getAttribute("data-token"));
   var result = clinic.cancel(token);
   if (result.ok) {
+    saveTokens();
     showMessage("Token " + token + " cancelled.", true);
   } else {
     showMessage(result.error, false);
@@ -72,6 +91,7 @@ form.addEventListener("submit", function (event) {
   }
 
   form.reset();
+  saveTokens();
   showMessage("Token " + result.token + " booked for " + name.trim() + ".", true);
   render();
 });
@@ -80,6 +100,7 @@ form.addEventListener("submit", function (event) {
 document.getElementById("call-next").addEventListener("click", function () {
   var result = clinic.callNext();
   if (result.ok) {
+    saveTokens();
     showMessage("Token " + result.token + " called. Please come in.", true);
   } else {
     showMessage(result.error, false);
